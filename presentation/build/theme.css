@@ -560,20 +560,12 @@ img {
 .example-description {
   margin-top: var(--space-1);
 }
-.repo a {
-  white-space: nowrap;
-}
-.repo {
-  display: grid;
-  grid-template-columns: 470px 1fr;
-  gap: var(--space-8);
+.materials-slide .content {
   align-items: center;
-  margin-top: var(--space-4);
+  justify-content: center;
 }
-
-.repo-links {
-  display: grid;
-  gap: var(--space-4);
+.materials-slide img {
+  display: block;
 }
 
 .editor-screenshot {

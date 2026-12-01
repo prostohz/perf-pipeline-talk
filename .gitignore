@@ -15,7 +15,7 @@ presentation/build/*
 !presentation/build/deck.pdf
 !presentation/build/deck.js
 !presentation/build/theme.css
-!presentation/build/github-qr.svg
+!presentation/build/telegram-qr.svg
 !presentation/build/portrait.png
 !presentation/build/portrait-vector.svg
 !presentation/build/fonts/
