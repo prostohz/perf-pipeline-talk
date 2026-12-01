@@ -1,8 +1,8 @@
 # Improving UI performance with a coding agent
 
-This repository contains the materials for a PiterJS talk and an experimental pipeline for autonomously optimizing JavaScript libraries. Using SVGEdit, we explore how a coding agent finds improvements and validates them with tests and browser benchmarks.
+This repository contains the materials for a talk and an experimental pipeline for autonomously optimizing JavaScript libraries. Using SVGEdit, we explore how a coding agent finds improvements and validates them with tests and browser benchmarks.
 
-[PiterJS talk slides (PDF, in Russian)](presentation/build/deck.pdf)
+[Talk slides (PDF, in Russian)](presentation/build/deck.pdf)
 
 The optimizations from the experiment were submitted to SVGEdit in [PR #1111](https://github.com/SVG-Edit/svgedit/pull/1111). Sourcery's automated review [approved the PR without findings](https://github.com/SVG-Edit/svgedit/pull/1111#pullrequestreview-5618147277).
 
