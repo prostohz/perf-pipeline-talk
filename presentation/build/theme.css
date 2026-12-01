@@ -571,6 +571,11 @@ img {
   margin-top: var(--space-4);
 }
 
+.repo-links {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .editor-screenshot {
   display: flex;
   flex: 1;
