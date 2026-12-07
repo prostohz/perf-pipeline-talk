@@ -4,7 +4,7 @@ This repository contains the materials for a talk and an experimental pipeline f
 
 [Talk slides (PDF, in Russian)](presentation/build/deck.pdf)
 
-The optimizations from the experiment were submitted to SVGEdit in [PR #1111](https://github.com/SVG-Edit/svgedit/pull/1111). Sourcery's automated review [approved the PR without findings](https://github.com/SVG-Edit/svgedit/pull/1111#pullrequestreview-5618147277).
+The optimizations from the experiment were merged into SVGEdit's `master` branch in [PR #1111](https://github.com/SVG-Edit/svgedit/pull/1111). Sourcery's automated review [approved the PR without findings](https://github.com/SVG-Edit/svgedit/pull/1111#pullrequestreview-5618147277).
 
 ## How it works
 
