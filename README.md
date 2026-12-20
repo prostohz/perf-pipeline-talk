@@ -34,4 +34,4 @@ Open [localhost:4173](http://localhost:4173). To use a different port, run `npm 
 - [tests/](tests/) — tests for the pipeline, CLI, agent integration, and Viewer. Run them with `npm test`.
 - [targets/](targets/) — libraries to optimize, with source code, scenarios, and harnesses for testing and benchmarking.
 - [runs/](runs/) — run results: hypotheses, code snapshots, measurements, and decisions for each iteration.
-- [presentation/](presentation/) — talk slides in HTML and PDF.
+- [presentation/](presentation/) — Slidev sources, build instructions, and PDF.
