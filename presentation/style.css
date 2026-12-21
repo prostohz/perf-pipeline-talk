@@ -1,0 +1,571 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* При экспорте PDF сохраняем пробелы в том же наборе глифов, что и кириллицу. */
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2")
+    format("woff2");
+  font-display: swap;
+  font-weight: 200 800;
+  unicode-range:
+    U+0020, U+00A0, U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  --slidev-slide-container-background: #faf7f0;
+}
+
+.deck {
+  --sans: "Manrope Variable", Arial, sans-serif;
+  --mono: "JetBrains Mono Variable", monospace;
+  --weight-body: 500;
+  --weight-lead: 650;
+  --weight-graph: 750;
+  --weight-strong: 780;
+  /* Единая шкала для текста, таблиц и SVG. */
+  --font-display: 56px;
+  --font-heading: 40px;
+  --font-statement: 32px;
+  --font-subhead: 28px;
+  --font-body: 24px;
+  --font-caption: 20px;
+  --font-page: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --slide-vertical: 48px;
+  --slide-side: 56px;
+  --title-gap: 40px;
+  --title-gap-trim: 6px;
+  --section-gap: 40px;
+  --row-gap: var(--space-6);
+  --list-gap: var(--space-4);
+  --column-gap: 48px;
+  --wide-label-width: 252px;
+  --paper: var(--slidev-slide-container-background);
+  --surface: #efeae0;
+  --ink: #2b3139;
+  --heading: #1b2638;
+  --muted: #596271;
+  --accent: #7a2331;
+  --editor-selection: #2222ff;
+  --positive: #246b45;
+  --negative: #a33335;
+  --rule: #d8d1c4;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-weight: var(--weight-body);
+  font-synthesis: none;
+  font-size: var(--font-body);
+  line-height: calc(32 / 24);
+  letter-spacing: -0.015em;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: var(--slide-vertical) var(--slide-side);
+  flex-direction: column;
+  gap: calc(var(--title-gap) - var(--title-gap-trim));
+  overflow: hidden;
+
+  /* Учитываем просвет внутри строк заголовка и первого элемента. */
+  &:has(.content > :is(.statement, .lead):first-child) {
+    --title-gap-trim: 7px;
+  }
+  &:has(.content > .caption:first-child) {
+    --title-gap-trim: 4px;
+
+    &:has(.comparison) {
+      --title-gap-trim: 5px;
+    }
+  }
+  &.table-slide,
+  &:has(.limitations, .iteration-result) {
+    --title-gap-trim: 9px;
+  }
+  &.agenda-slide {
+    --title-gap-trim: 14px;
+  }
+  &.search-slide .content {
+    justify-content: space-between;
+  }
+  &.search-slide .content > svg {
+    margin: 0;
+  }
+
+  .page-number {
+    position: absolute;
+    right: var(--slide-side);
+    bottom: 20px;
+    color: var(--muted);
+    font: 450 var(--font-page)/1 var(--mono);
+    letter-spacing: normal;
+    pointer-events: none;
+  }
+
+  /* Возвращаем стили браузера, которые сбрасывает Slidev. */
+  ul {
+    list-style: disc;
+  }
+  ul > li::marker {
+    color: var(--accent);
+  }
+  sub {
+    position: static;
+    line-height: inherit;
+    vertical-align: sub;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  figure,
+  pre {
+    margin: 0;
+  }
+  h1,
+  h2 {
+    font-size: var(--font-heading);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    white-space: nowrap;
+    color: var(--heading);
+  }
+  h3 {
+    font-size: var(--font-subhead);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+  }
+  p {
+    text-wrap: balance;
+  }
+  a {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .accent,
+  strong {
+    color: var(--accent);
+  }
+  strong {
+    font-weight: var(--weight-strong);
+  }
+  .content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+  .content:has(> .caption, > .scenario-times) {
+    gap: var(--space-3);
+    justify-content: space-between;
+  }
+  &.code-slide {
+    em {
+      font-style: italic;
+      font-synthesis: style;
+    }
+
+    pre {
+      padding-block: var(--space-2);
+      line-height: 1.15;
+    }
+  }
+  &.title-slide {
+    justify-content: center;
+    gap: 64px;
+  }
+  &.title-slide .content {
+    flex: none;
+  }
+  &.title-slide h1 {
+    font-size: var(--font-display);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+  &.title-slide h1 span {
+    margin-left: var(--space-1);
+    color: var(--ink);
+    font-size: var(--font-statement);
+    font-weight: var(--weight-body);
+    letter-spacing: -0.025em;
+  }
+  &.agenda-slide ul,
+  ul.rules,
+  ul.limitations {
+    --list-gap: var(--space-6);
+    padding-left: 1em;
+    font-size: var(--font-subhead);
+    letter-spacing: -0.025em;
+  }
+  &.agenda-slide ul,
+  ul.limitations {
+    line-height: calc(40 / 28);
+    font-weight: var(--weight-lead);
+  }
+  &.agenda-slide li,
+  .rules li,
+  .limitations li {
+    padding-left: var(--space-2);
+  }
+  ul.limitations > li::marker {
+    color: currentColor;
+  }
+  .lead {
+    font-size: var(--font-subhead);
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+  .lead strong,
+  .lead .accent {
+    font-weight: var(--weight-lead);
+  }
+  .statement,
+  .about-role {
+    font-size: var(--font-statement);
+    font-weight: var(--weight-lead);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+  .lead,
+  .statement {
+    color: var(--heading);
+  }
+  .caption {
+    font-size: var(--font-caption);
+    line-height: 1.25;
+  }
+  .about-experience {
+    margin-top: var(--space-1);
+  }
+  :is(ul, ol) > li + li {
+    margin-top: var(--list-gap);
+  }
+  .rules {
+    color: var(--heading);
+    font-weight: 550;
+    line-height: 1.26;
+  }
+  .rules + .callout {
+    margin-top: auto;
+  }
+  .callout {
+    padding: var(--space-2) var(--space-4);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+  }
+  ul,
+  ol {
+    padding-left: var(--space-6);
+  }
+  code,
+  pre {
+    font-family: var(--mono);
+    font-weight: 550;
+    font-variant-ligatures: none;
+    font-size: var(--font-caption);
+    letter-spacing: normal;
+  }
+  pre {
+    white-space: pre-wrap;
+    line-height: 1.2;
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+  .code-added {
+    color: var(--positive);
+  }
+  .code-removed {
+    color: var(--negative);
+  }
+  table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+    height: 100%;
+    font-size: var(--font-body);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 0 var(--space-2);
+    text-align: right;
+    vertical-align: middle;
+  }
+  th {
+    height: 40px;
+    font-weight: var(--weight-strong);
+    white-space: nowrap;
+    color: var(--heading);
+    background: var(--surface);
+  }
+  td {
+    font-size: var(--font-caption);
+  }
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+  &.table-slide .content > table th:first-child {
+    width: 300px;
+  }
+  svg {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .content > svg {
+    margin: auto;
+  }
+  .content > .agent-cycle {
+    margin-block: 0;
+  }
+  .content > .scenario-times {
+    margin-top: calc(var(--space-6) + var(--space-3));
+  }
+  svg text {
+    font-family: var(--sans);
+    fill: var(--ink);
+  }
+  .editor-selection {
+    fill: none;
+    stroke: var(--editor-selection);
+    stroke-width: 1.8;
+    stroke-dasharray: 6.5 6.5;
+    stroke-dashoffset: 3.25;
+  }
+  img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .neutral {
+    color: var(--ink);
+  }
+  .positive,
+  .statement.positive,
+  .callout .positive {
+    color: var(--positive);
+  }
+  .negative,
+  .statement.negative,
+  .callout .negative {
+    color: var(--negative);
+  }
+  &.about-slide .content,
+  &.materials-slide .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    align-items: center;
+    gap: var(--column-gap);
+  }
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 4px solid var(--accent);
+    padding: 6px;
+    border-radius: 50%;
+  }
+  .about-role {
+    color: var(--accent);
+    margin-top: calc(var(--title-gap) - var(--space-3));
+  }
+  .comparison,
+  .agent-tasks {
+    display: grid;
+    gap: var(--column-gap);
+  }
+  .comparison {
+    grid-template-columns: repeat(3, 1fr);
+    margin-block: auto;
+  }
+  .agent-tasks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .agent-tasks h3 {
+    color: var(--accent);
+    margin-bottom: var(--space-3);
+  }
+  .objective-formula {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    gap: var(--space-6);
+    margin-top: var(--space-2);
+    margin-inline: auto;
+    text-align: center;
+    font-size: var(--font-statement);
+    line-height: 1.5;
+    letter-spacing: -0.03em;
+  }
+  .objective-formula .term {
+    grid-column: 1 / -1;
+    line-height: 1.25;
+  }
+  .objective-formula .ratio {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    column-gap: var(--space-1);
+    font-weight: var(--weight-lead);
+  }
+  .objective-formula .ratio svg {
+    grid-row: span 2;
+    width: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4.5;
+  }
+  .objective-formula .ratio span {
+    padding-inline: var(--space-3);
+  }
+  .objective-formula .ratio span + span {
+    border-top: 2px solid var(--ink);
+  }
+  .comparison > div {
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-3);
+  }
+  .comparison .caption {
+    color: var(--accent);
+    margin-bottom: var(--space-2);
+  }
+  .closing {
+    border-left: 3px solid var(--accent);
+    padding-left: var(--space-4);
+  }
+  .closing .statement + p {
+    margin-top: var(--space-4);
+  }
+  &.measurement-settings {
+    .content {
+      display: grid;
+      grid-template-columns: 0.98fr 1.02fr;
+      gap: 58px;
+      align-items: center;
+    }
+    .closing {
+      display: grid;
+      gap: 28px;
+      padding-left: 22px;
+    }
+    p {
+      text-wrap: pretty;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: var(--row-gap) var(--space-3);
+      margin: 0;
+      letter-spacing: -0.025em;
+    }
+    dd {
+      margin: 0;
+      text-align: right;
+      color: var(--accent);
+      font-size: var(--font-heading);
+      font-weight: var(--weight-strong);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+    a:not(:hover, :focus-visible) {
+      color: inherit;
+      text-decoration-line: none;
+    }
+  }
+  .result-summary {
+    display: grid;
+    gap: var(--space-2);
+    font-weight: var(--weight-lead);
+    font-variant-numeric: tabular-nums;
+  }
+  .result-delta {
+    font-size: var(--font-display);
+    font-weight: var(--weight-strong);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  .acceptance {
+    display: grid;
+    grid-template-columns: var(--wide-label-width) 1fr;
+    gap: var(--column-gap);
+    align-items: center;
+    margin-block: auto;
+    letter-spacing: -0.025em;
+  }
+  .acceptance ul {
+    --list-gap: var(--space-6);
+    font-size: var(--font-subhead);
+    font-weight: var(--weight-lead);
+    padding-left: var(--section-gap);
+  }
+  .acceptance li {
+    padding-left: var(--space-2);
+  }
+  .acceptance li::marker {
+    content: "✓ ";
+    color: var(--positive);
+  }
+  .acceptance li.failed::marker {
+    content: "✗ ";
+    color: var(--negative);
+  }
+  &.chart-slide .content {
+    display: grid;
+    grid-template: 1fr / 1fr;
+  }
+  &.chart-slide .content > * {
+    grid-area: 1 / 1;
+  }
+  .run-metrics {
+    place-self: start end;
+    margin: var(--space-2) var(--space-6) 0 0;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+  }
+  .run-metrics p:first-child {
+    font-weight: var(--weight-lead);
+    line-height: 1.25;
+  }
+  .run-metrics .result-delta {
+    margin-block: var(--space-1) var(--space-4);
+  }
+  .run-metrics b {
+    color: var(--heading);
+    font-weight: var(--weight-graph);
+  }
+  &.conclusion-slide {
+    gap: var(--space-6);
+  }
+  &.conclusion-slide .closing {
+    margin-block: auto;
+  }
+  &.materials-slide h2 {
+    margin-bottom: var(--space-6);
+  }
+}
+
+/* Сохраняем координаты контуров исходной вёрстки при печати. */
+html.print .print-slide-container,
+html.print .slidev-page {
+  transform: none;
+  scale: none;
+}
